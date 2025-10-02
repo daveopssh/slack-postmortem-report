@@ -62,7 +62,7 @@ module "postmortem_access" {
 
   associations = {
     postmortem-eks = {
-      cluster_name    = module.eks.cluster_name
+      cluster_name    = var.project_name
       namespace       = "default"
       service_account = "${var.project_name}-sa"
     }

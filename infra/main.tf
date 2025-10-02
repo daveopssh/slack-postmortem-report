@@ -52,50 +52,24 @@ resource "aws_ecr_repository" "this" {
 
 data "aws_caller_identity" "current" {}
 
-module "eks" {
-  source  = "terraform-aws-modules/eks/aws"
-  version = "21.1.0"
+module "infrak8s" {
+  source = "./infrak8s"
 
-  name               = var.project_name
-  kubernetes_version = var.cluster_version
-
-  # EKS Addons
-  addons = {
-    coredns = {}
-    eks-pod-identity-agent = {
-      before_compute = true
-    }
-    kube-proxy = {}
-    vpc-cni = {
-      # need it before trying to create node groups
-      before_compute = true
-    }
-  }
   vpc_id     = module.vpc.vpc_id
   subnet_ids = module.vpc.private_subnets
 
-  authentication_mode                      = "API"
-  endpoint_public_access                   = true
-  enable_cluster_creator_admin_permissions = true
-  endpoint_public_access_cidrs             = var.allowed_cidr_blocks
-
-  eks_managed_node_groups = {
-    example = {
-      instance_types = var.node_group_instance_types
-
-      min_size     = var.node_group_min_size
-      max_size     = var.node_group_max_size
-      desired_size = var.node_group_desired_size
-    }
-  }
-
-  tags = {
-    Environment = var.environment
-    Project     = var.project_name
-    Terraform   = "true"
-  }
+  aws_region                = var.aws_region
+  environment               = var.environment
+  cluster_name              = var.project_name
+  cluster_version           = var.cluster_version
+  allowed_cidr_blocks       = var.allowed_cidr_blocks
+  node_group_instance_types = var.node_group_instance_types
+  node_group_min_size       = var.node_group_min_size
+  node_group_max_size       = var.node_group_max_size
+  node_group_desired_size   = var.node_group_desired_size
+  project_name              = var.project_name
+  route53_zone_name         = "dev.daveops.sh"
 }
-
 
 
 # DNS 

@@ -24,12 +24,12 @@ output "ecr_repository_url" {
   value       = aws_ecr_repository.this.repository_url
 }
 
-output "cluster_name" {
-  description = "The name of the EKS cluster"
-  value       = module.eks.cluster_name
-}
-
-output "node_groups" {
-  description = "EKS node groups"
-  value       = module.eks.eks_managed_node_groups
-}
+#output "cluster_name" {
+#  description = "The name of the EKS cluster"
+#  value       = module.eks.cluster_name
+#}
+#
+#output "node_groups" {
+#  description = "EKS node groups"
+#  value       = module.eks.eks_managed_node_groups
+#}
